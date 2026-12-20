@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMUMP_decoders",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMUMP_decoders",
+  "parent":{"name":"GMUMP","path":"folders/GMUMP.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,9 @@
+{
+  "timeout": 420000,
+  "pre": [],
+  "steps": [
+    {"until": "SHOT 1_form", "timeout": 180000}, {"shot": "1_form"},
+    {"until": "SHOT 4_refused", "timeout": 60000}, {"shot": "4_refused"},
+    {"until": "RESULT=", "timeout": 120000}, {"shot": "done"}
+  ]
+}

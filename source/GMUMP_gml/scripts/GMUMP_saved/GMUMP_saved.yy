@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMUMP_saved",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMUMP_saved",
+  "parent":{"name":"GMUMP","path":"folders/GMUMP.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

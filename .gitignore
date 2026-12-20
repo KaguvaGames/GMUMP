@@ -1,0 +1,7 @@
+# build trees and scratch
+**/source/out/
+_work/
+output/
+.DS_Store
+# Google's SDK: the game's build and tools/mac/fetch_ump_ios.sh download it
+source/GMUMP_gml/extensions/GMUMP/source/third_party/ump_ios/

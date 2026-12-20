@@ -1,0 +1,18 @@
+GMUMP: software of others
+=========================
+
+1. Google User Messaging Platform SDK (Android 4.0.0, iOS 3.1.0)
+   Copyright Google LLC. NOT part of this repository or package.
+   The game's build downloads it from Google: Gradle from maven.google.com (Android Software Development Kit License
+   Agreement), CocoaPods from dl.google.com (Copyright 2025 Google LLC). Whoever builds the game accepts Google's terms.
+
+2. ExtensionCore and the generated code (extgen, YoYo Games)
+   The scripts and Java / C++ files that extgen writes. See the licence of extgen at github.com/YoYoGames.
+
+3. Test data
+   The test strings in scr_ump_vectors were made with the IAB's own libraries (@iabtcf/core 1.5.6 and @iabgpp/cmpapi
+   3.2.0, Apache License 2.0). Only the strings are here, not the libraries.
+
+The decoders were written from the IAB's public documents (TCF v2, GPP, US Privacy) and Google's description of the
+Additional Consent string. No code of those projects, or of YoYo's extensions, was copied.
+"AdMob", "Google", "Meta", "Unity" and the other names belong to their owners. None of them made or endorses GMUMP.

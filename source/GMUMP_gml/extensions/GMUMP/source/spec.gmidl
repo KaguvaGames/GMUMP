@@ -1,0 +1,59 @@
+[gml_api]
+module GMUMP;
+
+// The thin native layer of GMUMP: Google's User Messaging Platform (UMP) SDK.
+//   Android: com.google.android.ump:user-messaging-platform 4.0.0 (Gradle)
+//   iOS:     GoogleUserMessagingPlatform 3.1.0 (CocoaPods)
+// These functions are private. Games call the public ones (ump_*) in the script GMUMP_functions, which adds the argument
+// checks, the same numbers on both platforms, the answers where Google has no SDK (Windows, macOS, Linux, HTML5) and
+// the readers of the saved consent.
+//
+// Callbacks: callback(code : number, sdk_code : number, message : string), called exactly once per call.
+// code is an UmpError of the script GMUMP_functions (0 = no error); sdk_code is the number the SDK gave (0 = none).
+
+// app_id: "" = the one in the Android manifest / Info.plist (iOS always reads Info.plist).
+// geography: Google's DebugGeography number (the same on both platforms). test_devices: comma-separated ids.
+[global, bind = typed_gml]
+function __ump_sdk_request_update(app_id : string, under_age : bool, geography : int32, test_devices : string, force_testing : bool, sync_id : string, callback : func) : unit;
+
+[global, bind = typed_gml]
+function __ump_sdk_load_form(callback : func) : unit;
+
+// Shows the form __ump_sdk_load_form loaded. The callback comes when the player closed it.
+[global, bind = typed_gml]
+function __ump_sdk_show_form(callback : func) : unit;
+
+[global, bind = typed_gml]
+function __ump_sdk_load_and_show_if_required(callback : func) : unit;
+
+[global, bind = typed_gml]
+function __ump_sdk_show_privacy_options(callback : func) : unit;
+
+// UmpConsentStatus: 0 unknown, 1 not required, 2 required, 3 obtained (Android's numbers; iOS is translated)
+[global, bind = typed_gml]
+function __ump_sdk_consent_status() : int32;
+
+// UmpPrivacyOptions: 0 unknown, 1 not required, 2 required
+[global, bind = typed_gml]
+function __ump_sdk_privacy_options_status() : int32;
+
+[global, bind = typed_gml]
+function __ump_sdk_can_request_ads() : bool;
+
+[global, bind = typed_gml]
+function __ump_sdk_is_form_available() : bool;
+
+[global, bind = typed_gml]
+function __ump_sdk_reset() : unit;
+
+[global, bind = typed_gml]
+function __ump_sdk_version() : string;
+
+// Android: the id of this device for test_devices. iOS: "" (the SDK prints it in the console)
+[global, bind = typed_gml]
+function __ump_sdk_test_device_id() : string;
+
+// Every saved value whose name starts with "IABTCF_", "IABGPP_" or "IABUSPrivacy_", as a JSON object. Android: the
+// app's default SharedPreferences; iOS: the standard NSUserDefaults.
+[global, bind = typed_gml]
+function __ump_sdk_iab_values() : string;
