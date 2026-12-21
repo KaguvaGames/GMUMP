@@ -87,3 +87,8 @@ player allowed, and what each provider would get. On desktop and web it uses the
 | `tools` | build and test scripts |
 
 Licence: [LICENSE](LICENSE), [LICENSE-THIRD-PARTY.txt](LICENSE-THIRD-PARTY.txt).
+
+## Support
+
+GMUMP is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
