@@ -1,7 +1,8 @@
-param([string]$Out = "D:\gmump_build\android", [string]$Config = "Default", [string]$Project = "", [string]$Pkg = "com.kaguva.gmump", [string]$Android = "D:\Android",
+param([string]$Out = "$env:TEMP\GMUMP\android", [string]$Config = "Default", [string]$Project = "", [string]$Pkg = "com.kaguva.gmump", [switch]$Debuggable, [string]$Android = "D:\Android",
     [string]$Runtime = "C:\ProgramData\GameMakerStudio2\Cache\runtimes\runtime-2024.14.4.268")
 # Builds the GMUMP demo APK on this laptop, from a COPY of the project (never the repo folder).
 #   powershell -ExecutionPolicy Bypass -File tools\android\build_android.ps1 [-Config Autotest]
+# -Debuggable: a debuggable APK, so that adb run-as can copy the app's files (phone hand tests only).
 # -Project: another project folder with this extension (the test beside GMEXT-AdMob).
 # Output: <Out>\gmump-demo-debugkey-<yyyyMMdd-HHmm>-<commit>.apk, a release build signed with Android's
 # debug key (install it with: adb install -r <apk>).
@@ -43,6 +44,8 @@ $g = [IO.File]::ReadAllText($gradle)
 $g = [regex]::Replace($g, "(?s)\tsigningConfigs \{.*?\n    \}\r?\n", "", 1)
 $g = $g.Replace("signingConfig signingConfigs.release", "")
 $g = $g.Replace("getIsDefault().set(true)", "getIsDefault().set(true)`n`t`t`tsigningConfig signingConfigs.debug")
+# -Debuggable: run-as can copy the app's files off a phone (the Hand test's log); never for a release
+if ($Debuggable) { $g = $g.Replace("signingConfig signingConfigs.debug", "signingConfig signingConfigs.debug`n`t`t`tdebuggable true") }
 [IO.File]::WriteAllText($gradle, $g)
 Remove-Item "$proj\$pkg\build\outputs\apk\release\*.apk" -ErrorAction SilentlyContinue
 & cmd /c "`"$proj\gradle\gradlew.bat`" -p `"$proj`" --no-daemon assembleRelease >> `"$log`" 2>&1"

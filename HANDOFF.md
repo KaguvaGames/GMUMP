@@ -59,3 +59,17 @@ Tests are marked: `[read]` known strings, `[pretend]` the made-up form, `[google
 - No page of Google says if UMP may be used in a game without Google ads.
 - US National GPP version 3 (November 2026) has other fields: it is kept as text. TCF 2.4 is announced.
 - The company numbers and "reads by itself" table in the guide were checked on 2026-12-19.
+
+## Real-phone hand test (2026-12-23)
+- Build configuration `Hand` (macro `DEMO_HAND`): the demo starts with Europe chosen, forgets old answers, and writes
+  every answer to `gmump_hand_log.txt` (one line at a time, the file is closed after each) and to the log
+  (`[GMUMP hand]`); `done RESULT=HAND` follows the answer to the privacy options form. Google's sample app ID and debug
+  place only; no AdMob account. Build the APK with `build_android.ps1 -Config Hand -Debuggable`: on the Pixel 9 the log
+  had no line of this app in any run (other apps logged; not explained), so the log file is copied with `adb run-as`.
+- Pixel 9 result: consent "yes" and "no" both decoded for every provider; the privacy options form opens and returns.
+  GameAnalytics (IAB vendor 1267) gets "no events": Google's sample message does not list it. The hand log now also
+  prints the vendor consent bits of Google (755) and GameAnalytics (1267).
+- The demo project's Android option "Allow backup" is off since then: with it on, a reinstall brought back an old "no".
+- iOS `ump_get_test_device_id()` returns identifierForVendor as it is: on the iPhone 13 Google's console asked for an id
+  of that form (a first try with its MD5 left the iPhone outside Europe); with it the iPhone run passed (Consent, then Do not consent). The Hand demo also takes an id from the
+  environment variable `GMUMP_TEST_DEVICE`, and logs only the first four letters of the id.

@@ -40,24 +40,27 @@ Google's SDK is **not** in this repository: your build downloads it from Google.
 
 ![Google's European form on iOS](docs/pictures/ios_google_europe.png)
 
-## Test results (2026-12-19)
+## Test results (2026-12-19, phones and re-runs 2026-12-23)
 
 The self-test has three kinds of checks: known strings, the pretend form, and Google's real SDK and server with
 Google's public sample app IDs.
 
 | Where | Checks | What ran |
 |---|---|---|
-| Windows | 377 passed | known strings, pretend form |
+| Windows | 377 passed | known strings, pretend form (again on 2026-12-23) |
 | macOS | 377 passed | the same |
 | Linux (Ubuntu 24.04) | 377 passed | the same, before the last small change (the answer for players under the age of consent) |
 | HTML5 (Edge) | 377 passed | the same |
 | iOS simulator | 353 passed | known strings, Google's real European and US forms, opened and answered |
+| iOS simulator, iOS 27.2 (2026-12-23) | 340 passed, 2 failed | Google's European form never finished loading; the version of 2026-12-19 does the same there, and the real iPhone 13 below loads it |
 | iOS simulator, no network | 346 passed | every request answers once, with a reason |
 | iOS simulator, wrong app ID | 346 passed | the same |
-| Android 15 emulator | 357 passed | as on iOS |
+| Android 15 emulator | 357 passed | as on iOS (again on 2026-12-23) |
 | Android emulator, no network | 348 passed | every request answers once, with a reason |
+| Pixel 9 (Android 17), by a person | 5 runs | Google's real European form (debug place Europe, Google's sample app ID). In one run: Consent, then the privacy options form, then Do not consent. "Yes" gave personalised ads, all 11 purposes and a 712-letter TC string; after "no" there were only limited ads, no purpose and a 454-letter TC string, and every provider's values switched to no. GameAnalytics got no events in both: Google's sample message does not list it |
+| iPhone 13, by a person | 1 run | the same on iOS: Consent gave personalised ads, all 11 purposes, a 712-letter TC string and Google's vendor consent; then the privacy options form and Do not consent gave only limited ads, no purpose, a 454-letter TC string, and the providers switched to no. The iPhone was a test device by the id `ump_get_test_device_id()` gives (its `identifierForVendor`) |
 
-**Not tried:** a real Android phone or a real iPhone. A real AdMob account, app ID or published message. Apple's
+**Not tried:** a real AdMob account, app ID or published message. Apple's
 tracking window together with Google's form. The handing over to each provider's own SDK: only the values are tested, not
 that the provider's server gets them.
 

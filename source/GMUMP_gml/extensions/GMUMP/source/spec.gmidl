@@ -49,7 +49,7 @@ function __ump_sdk_reset() : unit;
 [global, bind = typed_gml]
 function __ump_sdk_version() : string;
 
-// Android: the id of this device for test_devices. iOS: "" (the SDK prints it in the console)
+// The id of this device for test_devices (Android: MD5 of ANDROID_ID; iOS: identifierForVendor)
 [global, bind = typed_gml]
 function __ump_sdk_test_device_id() : string;
 

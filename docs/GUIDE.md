@@ -209,6 +209,12 @@ struct has `ready`: when it is false, there is no answer yet, so don't start tha
 | AppLovin MAX | TC string (SDK 11) and AC (SDK 12.1) | US opt-out: `setDoNotSell` | [AppLovin](https://support.applovin.com/en/max/android/overview/privacy) |
 | Tenjin | purpose 1, when you call `optInOutUsingCMP` | that call, and Google's DMA values | [Tenjin](https://tenjin.com/docs/mmp-sdk-android/) |
 
+**Companies in the IAB's list need their place in your message.** In Europe the TC string has one consent bit per
+company (vendor), and a company only gets it when your message in AdMob lists it. GameAnalytics (vendor 1267, purposes 1,
+3 and 5) is not in Google's sample message: with Google's sample app ID, `ump_for_gameanalytics()` answers no events
+even when the player agreed to everything (seen on a Pixel 9). Add the company to your own message before you trust that
+answer.
+
 "Nothing documented" means that we found nothing about it in the company's documents. We did not test these companies'
 servers. The function names in the examples below were read in the extensions' own code.
 
@@ -267,12 +273,19 @@ see the form outside Europe:
 ```gml
 ump_gather_consent(callback, {
     debug_geography: UmpGeography.Eea,               // or RegulatedUsState, Other
-    test_devices: [ump_get_test_device_id()]         // Android; emulators and simulators need none
+    test_devices: [ump_get_test_device_id()]         // real phones; emulators and simulators need none
 });
 ```
 
-On iOS `ump_get_test_device_id()` is `""`: start the game once from Xcode and copy the id that Google's SDK prints.
+On iOS `ump_get_test_device_id()` gives the app's `identifierForVendor`, the form in which Google's SDK prints the id in
+Xcode's console (checked on an iPhone 13: with it, Google showed the European form there). iOS gives a new one when every app of yours was removed, so the id changes then.
 `ump_reset()` forgets the answer, so that the form comes again. Remove these options and `ump_reset` before a release.
+
+**Android's backup brings the answer back.** With `allowBackup` on (GameMaker's Android option "Allow backup"), Android
+saves the app's settings, Google's answer with them, and puts them back when the game is installed again or moved to a
+new phone. For a player that is usually what you want: the answer stays valid for about a year. For tests it is not: a
+fresh install can start with the last answer. Turn "Allow backup" off in test builds, or call `ump_reset()` first. On a
+Pixel 9 we saw an old "no" come back after the app was removed and installed again.
 
 **Changing `debug_geography` while the game runs:** Google's SDK loads the privacy options form in the background. Just after
 an update iOS can answer `FormUnavailable`: try again after a moment. Android keeps the form it loaded before until it

@@ -8,7 +8,8 @@ SIM_NAME=gmump_autotest_sim; B=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIden
 rm -rf "$OUT"; mkdir -p "$OUT"
 UDID=$(xcrun simctl list devices | grep " $SIM_NAME (" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
 if [ -z "$UDID" ]; then
-    RUNTIME=$(xcrun simctl list runtimes | grep -E "^iOS " | grep -v unavailable | tail -1 | sed -E 's/.* - (com\.apple\.[^ ]+).*/\1/')
+    # a runtime named like iOS-27-2-iPhone19-4 makes only one phone model: skip such runtimes
+    RUNTIME=$(xcrun simctl list runtimes | grep -E "^iOS " | grep -v unavailable | grep -v -- "-iPhone[0-9]" | tail -1 | sed -E 's/.* - (com\.apple\.[^ ]+).*/\1/')
     TYPE=$(xcrun simctl list devicetypes | grep -E "^iPhone 17 \(" | head -1 | sed -E 's/.*\((com\.apple\.[^)]+)\).*/\1/')
     UDID=$(xcrun simctl create "$SIM_NAME" "$TYPE" "$RUNTIME")
 fi

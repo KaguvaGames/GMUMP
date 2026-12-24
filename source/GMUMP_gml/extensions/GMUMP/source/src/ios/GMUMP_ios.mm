@@ -188,7 +188,12 @@ namespace
 
 - (std::string)__ump_sdk_version { return toStd(UMPVersionString); }
 
-- (std::string)__ump_sdk_test_device_id { return ""; }
+// Google's iOS SDK names a device by its identifierForVendor, as it is (it prints the same one in Xcode's console)
+- (std::string)__ump_sdk_test_device_id
+{
+    NSString* vendor = UIDevice.currentDevice.identifierForVendor.UUIDString;
+    return vendor.length ? toStd(vendor) : std::string();
+}
 
 - (std::string)__ump_sdk_iab_values
 {

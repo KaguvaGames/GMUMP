@@ -3,6 +3,8 @@
 
 #macro DEMO_AUTOTEST false // the Autotest configuration turns it on for phones, which have no environment variables
 #macro Autotest:DEMO_AUTOTEST true
+#macro DEMO_HAND false // the Hand configuration: a person tries the real form on a phone (Europe chosen, every answer logged)
+#macro Hand:DEMO_HAND true
 #macro DEMO_H 720
 #macro DEMO_BACK #f3f5f9
 #macro DEMO_CARD #ffffff

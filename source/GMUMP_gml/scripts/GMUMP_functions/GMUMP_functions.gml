@@ -345,7 +345,7 @@ function ump_get_sdk_version()
     return __ump_native() ? __ump_sdk_version() : "";
 }
 
-/// @desc Android: the id of this device for the option test_devices. "" on iOS, where the SDK prints it in Xcode's console.
+/// @desc The id of this device for the option test_devices (Android and iOS; "" elsewhere).
 /// @returns {String}
 function ump_get_test_device_id() { return (is_undefined(__ump_state().pretend) && __ump_native()) ? __ump_sdk_test_device_id() : ""; }
 
