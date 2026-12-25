@@ -1,7 +1,9 @@
 #!/bin/bash
 # Runs the autotest of an unpacked HTML5 export in headless Edge on the Windows PC (ssh windowspc); the page is served from
 # this machine through the same tunnel:  bash tools/web/remote_run.sh <site folder> <output folder>
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PORT=$((20000 + RANDOM % 10000)); DP=$((PORT + 10000)); D="C:\\lxt\\ump_edge_$PORT"
+WORK="${GM_WIN_WORK:-C:\\gmwork}"; WORK_FWD="${WORK//\\//}"   # work folder on the Windows PC (C:\gmwork unless GM_WIN_WORK is set)
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PORT=$((20000 + RANDOM % 10000)); DP=$((PORT + 10000)); D="$WORK\\ump_edge_$PORT"
+# serve.py comes from a GameNetworkingSockets checkout beside this repo ($ROOT/../GameNetworkingSockets).
 mkdir -p "$2"
 python "$ROOT/../GameNetworkingSockets/tools/html5_check/serve.py" "$1" $PORT > "$2/serve.log" 2>&1 &
 SERVER=$!
