@@ -28,6 +28,19 @@ ump_show_privacy_options_form(function(_result) { });
 
 **[Guide](docs/GUIDE.md)**: setup, the flow, Apple's tracking question, every provider, every function, errors.
 
+## When to use it
+
+**A good choice for:**
+
+- Asking for privacy consent on phones with Google's form when your ads or statistics come from other providers.
+- One clear answer for your code: personalised, non-personalised, limited or no ads, with values ready for many SDKs.
+
+**Better with something else:**
+
+- Games whose only ads are AdMob's: YoYo's GMEXT-AdMob already has Google's consent form inside.
+- Computer and web games: Google has no form there, and the pretend form is only for testing.
+- Legal advice, or a form without an AdMob account: it needs a message published there, and the rules stay your job.
+
 ## Platforms
 
 | Platform | What works |
