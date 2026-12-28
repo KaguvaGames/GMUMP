@@ -3,9 +3,8 @@
 # this machine through the same tunnel:  bash tools/web/remote_run.sh <site folder> <output folder>
 WORK="${GM_WIN_WORK:-C:\\gmwork}"; WORK_FWD="${WORK//\\//}"   # work folder on the Windows PC (C:\gmwork unless GM_WIN_WORK is set)
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PORT=$((20000 + RANDOM % 10000)); DP=$((PORT + 10000)); D="$WORK\\ump_edge_$PORT"
-# serve.py comes from a GameNetworkingSockets checkout beside this repo ($ROOT/../GameNetworkingSockets).
 mkdir -p "$2"
-python "$ROOT/../GameNetworkingSockets/tools/html5_check/serve.py" "$1" $PORT > "$2/serve.log" 2>&1 &
+python "$ROOT/tools/web/serve.py" "$1" $PORT > "$2/serve.log" 2>&1 &
 SERVER=$!
 # a busy laptop needs a while to start the server
 for i in $(seq 120); do curl -s -o /dev/null "http://127.0.0.1:$PORT/index.html" && break; sleep 1; done
