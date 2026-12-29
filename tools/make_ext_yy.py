@@ -70,7 +70,7 @@ d = {
     "$GMExtension": "", "%Name": N, "androidactivityinject": None, "androidclassname": N,
     "androidcodeinjection": android.replace("\n", "\r\n"), "androidinject": None, "androidmanifestinject": None,
     "androidPermissions": ["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE"], "androidProps": True,
-    "androidsourcedir": "", "author": "Kaguva Games", "classname": N, "copyToTargets": MOBILE,
+    "androidsourcedir": "", "author": "Kaguva", "classname": N, "copyToTargets": MOBILE,
     "description": "Google's User Messaging Platform: privacy consent for any ad or analytics provider (Android, iOS)",
     "exportToGame": True, "extensionVersion": "1.0.0",
     "files": [{"$GMExtensionFile": "v1", "%Name": "", "constants": [], "copyToTargets": MOBILE, "filename": N + ".ext", "final": "",

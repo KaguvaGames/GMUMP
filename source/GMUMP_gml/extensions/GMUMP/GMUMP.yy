@@ -12,7 +12,7 @@
   ],
   "androidProps": true,
   "androidsourcedir": "",
-  "author": "Kaguva Games",
+  "author": "Kaguva",
   "classname": "GMUMP",
   "copyToTargets": 12,
   "description": "Google\u0027s User Messaging Platform: privacy consent for any ad or analytics provider (Android, iOS)",
